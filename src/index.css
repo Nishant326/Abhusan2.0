@@ -1,0 +1,238 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #f8f5ef;
+  --color-ivory-deep: #efe9dc;
+  --color-ivory-soft: #fcfaf6;
+  --color-champagne: #d6b77a;
+  --color-gold-soft: #e8d5a7;
+  --color-gold-deep: #b5914b;
+  --color-espresso: #30251f;
+  --color-espresso-deep: #1d1511;
+  --color-burgundy: #542b38;
+  --color-burgundy-deep: #371b24;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-display: "Cinzel", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #f8f5ef;
+    color: #30251f;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #f8f5ef;
+    color: #30251f;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Refined couture scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1ece1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c7aa70;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b5914b;
+}
+
+/* Subtle tactile silk grain */
+.grain-overlay {
+  pointer-events: none;
+  background-image: radial-gradient(rgba(48, 37, 31, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Editorial underline link animation */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Shimmering champagne gold text utility */
+.text-gold-foil {
+  background: linear-gradient(
+    115deg,
+    #b5914b 0%,
+    #e8d5a7 35%,
+    #d6b77a 55%,
+    #f3e4bf 75%,
+    #b5914b 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Slow ambient ken-burns zoom */
+@keyframes slowKenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(-0.6%, -0.5%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: slowKenBurns 24s ease-in-out infinite;
+}
+
+@keyframes gentleFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(0, -14px, 0);
+    opacity: 0.85;
+  }
+}
+
+.animate-float-glint {
+  animation: gentleFloat 6s ease-in-out infinite;
+}
+
+@keyframes scrollLinePulse {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top center;
+    opacity: 0;
+  }
+  40% {
+    transform: scaleY(1);
+    transform-origin: top center;
+    opacity: 1;
+  }
+  75% {
+    transform: scaleY(1);
+    transform-origin: bottom center;
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom center;
+    opacity: 0;
+  }
+}
+
+.animate-scroll-line {
+  animation: scrollLinePulse 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+/* Continuous luxury marquee ribbon */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.marquee-wrap:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Candlelight gold sheen sweep on hover */
+.gold-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.gold-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(243, 228, 191, 0.28) 48%,
+    rgba(255, 255, 255, 0.34) 50%,
+    rgba(214, 183, 122, 0.16) 54%,
+    transparent 80%
+  );
+  transform: translate3d(-130%, 0, 0);
+  transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.group:hover .gold-sheen::after,
+.gold-sheen:hover::after {
+  transform: translate3d(130%, 0, 0);
+}
+
+/* Slow meditative ornament spin */
+@keyframes slowSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-slow-spin {
+  animation: slowSpin 54s linear infinite;
+}
+
+/* Respect user reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-ken-burns,
+  .animate-float-glint,
+  .animate-scroll-line,
+  .animate-marquee,
+  .animate-slow-spin {
+    animation: none !important;
+  }
+}
